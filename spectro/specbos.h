@@ -169,7 +169,7 @@ struct _specbos {
 	athread *th;                /* Diffuser position monitoring thread */
 	volatile int th_term;		/* nz to terminate thread */
 	volatile int th_termed;		/* nz when thread terminated */
-	int dpos;					/* Diffuser position, 0 = emissive, 1 = ambient */
+	int dpos;					/* Diffuser position, 0 = emissive, 1 = ambient, 2+ = other */
 	int laser;					/* Target laser state, nz = on */
 
 	int maxtin_warn;			/* NZ if conf:maxtin failure warning has been given */

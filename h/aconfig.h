@@ -24,8 +24,8 @@
 /* major number = 8 bits */
 /* (Version_str musn't have spaces) */
 
-# define ARGYLL_VERSION 0x03040
-# define ARGYLL_VERSION_STR "3.4.0"
+# define ARGYLL_VERSION 0x03041
+# define ARGYLL_VERSION_STR "3.4.1"
 
 #if defined(NT)
 # if defined(_WIN64)

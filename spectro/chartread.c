@@ -68,7 +68,7 @@
 
 /* Arbitrary thresholds. Good seems about 15-35, bad 95-130 */
 #define ACC_WERR_TH 30.0	/* Worst patch in best row dE warning threshold with accurate ref. */
-#define WERR_TH 70.0		/* Worst patch in best row dE warnign threshold */
+#define WERR_TH 95.0		/* Worst patch in best row dE warnign threshold */
 
 #ifdef __MINGW32__
 # define WINVER 0x0500
@@ -1876,8 +1876,8 @@ a1log *log			/* verb, debug & error log */
 						werror = xwerror;
 					}
 					/* Arbitrary threshold. Good seems about 15-35, bad 95-130 */
-					if (emit_warnings != 0 && (accurate_expd != 0 && werror >= ACC_WERR_TH)
-					                       || werror >= WERR_TH) {
+					if (emit_warnings != 0 && ((accurate_expd != 0 && werror >= ACC_WERR_TH)
+					                          || werror >= WERR_TH)) {
 #ifdef DEBUG
 						printf("(Warning) Patch error %f (>35 not good, >75 bad)\n",werror);
 #endif

@@ -3251,7 +3251,7 @@ static ORD32 icmSnImp_d_Float32(icmSnOp op, void *vp, ORD8 *p) {
 /* the primitives. */
 
 /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-/* Central primitive serialiasation implementation */
+/* Central primitive serialization implementation */
 
 /* Identifier for primitive type. */
 /* Must correspond to primitive table index below. */
@@ -3410,7 +3410,7 @@ static char *icmSnPrim2str(icmSnPrim pt) {
 }
 
 /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
-/* Public serialisation routines, used to implement tags or compund */
+/* Public serialisation routines, used to implement tags or compound */
 /* serialisable types. These provide type checking that is otherwise */
 /* ignored in the implementation above. */
 

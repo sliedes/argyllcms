@@ -34,7 +34,6 @@
 #include "plot.h"
 #include "ui.h"
 
-double lin();
 void usage(void);
 
 #define TRIALS 15	/* Number of random trials */

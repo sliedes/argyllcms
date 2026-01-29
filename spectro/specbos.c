@@ -74,6 +74,8 @@
 #include "icoms.h"
 #include "specbos.h"
 
+#undef TEST_OTHER_HEADS			/* [und] Simulate having an adapter beyond ambient */
+
 static inst_code specbos_interp_code(inst *pp, int ec);
 
 #define MAX_MES_SIZE 500		/* Maximum normal message reply size */
@@ -519,7 +521,7 @@ specbos_init_coms(inst *pp, baud_rate br, flow_control fc, double tout) {
 
 */
 
-static inst_code specbos_get_diffpos(specbos *p, int *pos, int nd);
+static inst_code specbos_get_headno(specbos *p, int *pos, int nd);
 static inst_code specbos_get_target_laser(specbos *p, int *laser, int nd);
 
 /* Diffuser position and laser state thread. */
@@ -538,7 +540,7 @@ int specbos_diff_thread(void *pp) {
 		amutex_lock(p->lock);
 		// Hmm. the 2501 does have a diffuser available though...
 		if (p->model != 1501 && p->model != 1511 && p->model != 2501)
-			rv1 = specbos_get_diffpos(p, &pos, 1); 
+			rv1 = specbos_get_headno(p, &pos, 1); 
 		rv2 = specbos_get_target_laser(p, &p->laser, 1); 
 		amutex_unlock(p->lock);
 
@@ -589,7 +591,7 @@ specbos_init_inst(inst *pp) {
 			return ev;
 	}
 
-	/* Set calibration type to auto on ambient cap */
+	/* Set calibration type to auto on ambient or other cap */
 	if ((ev = specbos_command(p, "*para:calibn 0\r", buf, MAX_MES_SIZE, 1.0)) != inst_ok) {
 		amutex_unlock(p->lock);
 		return ev;
@@ -925,14 +927,14 @@ static char *specbos_get_serial_no(inst *pp) {
 static inst_code specbos_imp_measure_set_refresh(specbos *p);
 static inst_code specbos_imp_set_refresh(specbos *p);
 
-/* Get the ambient diffuser position */
+/* Get the ambient diffuser or other adapter head number. */
 /* (Not valid for 1501 or 1511) */ 
 /* (Hmm, not sure about the 2501, as it does have a diffuser available) */ 
 /* (This is not multithread safe) */
 static inst_code
-specbos_get_diffpos(
+specbos_get_headno(
 	specbos *p,				/* Object */
-	int *pos,				/* 0 = display, 1 = ambient */
+	int *pos,				/* 0 = display, 1 = ambient, 2+ = other */
 	int nd					/* nz = no debug message */
 ) {
 	char buf[MAX_RD_SIZE];
@@ -946,6 +948,11 @@ specbos_get_diffpos(
 		a1logd(p->log, 2, "specbos_init_coms: unrecognised measuring head string '%s'\n",icoms_fix(buf));
 		return inst_protocol_error;
 	}
+#ifdef TEST_OTHER_HEADS
+# pragma message("######### specbos.c TEST_OTHER_HEADS enabled !!!!! ########")
+	if (*pos == 0)
+		*pos = 3;
+#endif
 	return inst_ok;
 }
 
@@ -1030,7 +1037,6 @@ instClamping clamp) {		/* NZ if clamp XYZ/Lab to be +ve */
 	char buf[MAX_RD_SIZE];
 	int ec; 
 	int user_trig = 0;
-	int pos = -1;
 	inst_code rv = inst_protocol_error;
 	double measto = p->measto;
 	int n, nav, nxav;
@@ -1091,19 +1097,21 @@ instClamping clamp) {		/* NZ if clamp XYZ/Lab to be +ve */
 	}
 	// Hmm. the 2501 does have a diffuser available though...
 	if (p->model != 1501 && p->model != 1511 && p->model != 2501) {
+		int pos = -1;
+
 		/* See if we're in emissive or ambient mode */
-		if ((rv = specbos_get_diffpos(p, &pos, 0) ) != inst_ok) {
+		if ((rv = specbos_get_headno(p, &pos, 0) ) != inst_ok) {
 			amutex_unlock(p->lock);
 			return rv;
 		}
 	
 		if (p->mode & inst_mode_ambient) {
-			if (pos != 1) {
+			if (pos != 1) {					/* Expect pos == 1, ambient */
 				amutex_unlock(p->lock);
 				return specbos_interp_code((inst *)p, SPECBOS_SPOS_AMB);
 			}
 		} else {
-			if (pos != 0) {
+			if (pos == 1) {					/* Expect pos != 1, not ambient */
 				amutex_unlock(p->lock);
 				return specbos_interp_code((inst *)p, SPECBOS_SPOS_EMIS);
 			}
@@ -2320,10 +2328,12 @@ int *conf_ix
 		amutex_lock(p->lock);
 		// Hmm. the 2501 does have a diffuser available though...
 		if (p->model != 1501 && p->model != 1511 && p->model != 2501) {
-			if ((ev = specbos_get_diffpos(p, &pos, 0)) != inst_ok) {
+			if ((ev = specbos_get_headno(p, &pos, 0)) != inst_ok) {
 				amutex_unlock(p->lock);
 				return ev;
 			}
+			if (pos != 1)		/* Fold all non-ambient heads into not-ambient config */
+				pos = 0;
 		} else {
 			pos = 0;	/* 1501 & 1511 only have emssion */
 		}

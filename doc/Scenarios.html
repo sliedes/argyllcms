@@ -33,6 +33,8 @@
         href="#PM5">Installing a display profile</a></h4>
     <h4> &nbsp;&nbsp;&nbsp; <span style="text-decoration: underline;"></span><a
         href="#PM6">Expert tips when measuring displays</a></h4>
+    <h4>&nbsp;&nbsp;&nbsp; <a href="#PM_display_precision">A note on
+        calibration and profiling precision</a></h4>
     <h4>&nbsp;&nbsp;&nbsp; <span style="text-decoration: underline;"></span><a
         href="#PM7">Calibrating and profiling a display that doesn't
         have VideoLUT access.</a></h4>
@@ -218,6 +220,8 @@
 
 
 
+
+
       and profiling a display that doesn't have VideoLUT access</a>.<br>
     <br>
     <h3><a name="PM1b"></a>Adjusting and Calibrating Displays</h3>
@@ -251,6 +255,8 @@
     your display is currently set up. (you may have to run this as <span
       style="text-decoration: underline; color: rgb(204, 51, 204);">dispcal
 -yl
+
+
 
 
 
@@ -768,6 +774,8 @@
 
 
 
+
+
     (<span style="font-weight: bold;">-Iw</span>) changes by doing on
     the fly calibrations during the measurements. Instrument black level
     drift and display white level drift can be combined (<span
@@ -783,6 +791,8 @@
     displays,&nbsp; (ie. you have a Wide Gamut Display), then you may
     get disappointing results with a Colorimeter. One way of addressing
     this problem is to use a <a href="File_Formats.html#.ccmx">Colorimeter
+
+
 
 
 
@@ -889,6 +899,40 @@
       Sample</a> file. A list of contributed <span style="font-weight:
       bold;">ccss</span> files is <a href="ccsss.html">here</a>.<span
       style="font-weight: bold;"></span><br>
+    <h4><a name="PM_display_precision"></a>A note on calibration and
+      profiling precision.</h4>
+    <p>ArgyllCMS will use the full depth of the VideoLUT entries when
+      creating display linearization calibrations. On many current
+      systems that is typically 10 bits or more. When calibrating, the
+      extra precision is welcomed and made use of by dispcal, since per
+      channel curves can be set with more precision, and the finer
+      detail can result in more accurate and smoother gradient
+      smoothness, particularly using wide gamut or HDR displays.<br>
+      <br>
+      When creating display profiles, dispread will use the depth of the
+      frame buffer it has access to, which in the case of MSWindows and
+      OS X and current releases of ArgyllCMS<br>
+      is 8 bit per component, due to limitations of the traditional
+      frame buffer API's on these systems. On X11 greater frame buffer
+      depth will be used when it is made available, since the X11 API's
+      anticipated the possibility of frame buffers with greater than 8
+      bit depth. Note that for profiling purposes this limitation is
+      likely no limitation at all, since the vast size of the full RGB
+      colorspace at full resolution makes systematic measurement of a
+      display impractical. So sampling of typically 500-2000 samples is
+      used, and together with the assumption of interpolation continuity
+      to characterize the full 3 dimensional color space. Repeatability
+      of displays and measurement instruments is not often better than
+      about 0.5%, so precision beyond 8 bits in setting these samples is
+      not typically of much benefit. <br>
+    </p>
+    <p>If you think that the precision of the frame buffer measurement
+      during profiling is likely to have an influence on the result
+      (given the limitations indicated above), then I'd recommend using
+      the <a href="dispread.html#Z">dispread -Z 8</a> option to make
+      sure that rounding the sample values to the frame buffer depth
+      doesn't alter the patch values.<br>
+    </p>
     <h4><a name="PM7"></a>Calibrating and profiling a display that
       doesn't have VideoLUT access.</h4>
     <p>In some situation there is no access to a displays VideoLUT
@@ -1087,6 +1131,8 @@ href="https://www.xrite.com/categories/calibration-profiling/colorchecker-digita
 
 
 
+
+
       SG</a> charts:<br>
     <br>
     <img src="DC.jpg" alt="GretagMacbeth ColorChecker DC chart"
@@ -1105,6 +1151,8 @@ href="https://www.xrite.com/categories/calibration-profiling/colorchecker-passpo
       2px solid ; width: 200px; height: 140px;"><br>
     <br>
     Also supported is the <a href="http://www.hutchcolor.com/hct.htm">HutchColor
+
+
 
 
 
@@ -1320,6 +1368,8 @@ href="https://www.xrite.com/categories/calibration-profiling/colorchecker-passpo
 
 
 
+
+
       Imaging DCPro Target</a>:<br>
     <br>
     <img style="width: 153px; height: 122px;" alt="LaserSoft DCPro
@@ -1417,6 +1467,8 @@ href="https://www.silverfast.com/buyonline/en.html?type=&amp;productline=scanner
 
 
 
+
+
       Imaging ISO12641-2 reflective target</a>:<br>
     <br>
     <img src="ISO12641_2.jpg" alt="ISO12641-2 reflection target"
@@ -1424,6 +1476,8 @@ href="https://www.silverfast.com/buyonline/en.html?type=&amp;productline=scanner
     <br>
     and the <a
 href="https://www.silverfast.com/buyonline/en.html?type=&amp;productline=scanner&amp;special=it8order_no_sf&amp;filter=it8">LaserSoft
+
+
 
 
 
@@ -1622,8 +1676,12 @@ href="https://www.bhphotovideo.com/c/product/286652-REG/QP_Card_GQP201.html">QPc
 
 
 
+
+
       201</a>:&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <a
 href="https://www.bhphotovideo.com/c/product/849459-REG/QP_Card_GQP202_QP_Card_202.html">QPcard
+
+
 
 
 
@@ -1881,6 +1939,8 @@ href="http://xritephoto.com/documents/apps/public/digital_colorchecker_sg_l_a_b.
 
 
 
+
+
         header</a>, and appending <a href="SG_footer.txt">this footer</a>,
       making sure there are no blank lines inserted in the process. Name
       the resulting file <b>ColorCheckerSG.cie</b>.<br>
@@ -2004,6 +2064,8 @@ href="http://xritephoto.com/documents/apps/public/digital_colorchecker_sg_l_a_b.
 
 
 
+
+
       </b>file should be used, and reference <span style="font-weight:
         bold;">.CxF</span> file downloaded from the <a
         href="http://www.silverfast.com/it8calibration/">Silverfast
@@ -2072,6 +2134,8 @@ href="https://www.datacolor.com/wp-content/uploads/2018/01/SpyderCheckr_Color_Da
 
 
 
+
+
       </span>file made from measuring a sample chart is also available.
       Alternately you could create your own reference file by
       transcribing the <a
@@ -2093,6 +2157,8 @@ href="https://www.datacolor.com/wp-content/uploads/2018/01/SpyderCheckr_Color_Da
     For any other type of chart, a chart recognition template file will
     need to be created (this is beyond the scope of the current
     documentation, although see&nbsp; the <a href="cht_format.html">.cht_format
+
+
 
 
 
@@ -2674,6 +2740,8 @@ href="https://www.datacolor.com/wp-content/uploads/2018/01/SpyderCheckr_Color_Da
 
 
 
+
+
         scanner or camera must be configured and used exactly the same
         as it was when it was profiled.</span></big><br>
     <br>
@@ -2789,6 +2857,8 @@ href="https://www.datacolor.com/wp-content/uploads/2018/01/SpyderCheckr_Color_Da
 
 
 
+
+
       parameter</a>. <br>
     <br>
     If you are creating a profile for a specific purpose, intending to
@@ -2799,6 +2869,8 @@ href="https://www.datacolor.com/wp-content/uploads/2018/01/SpyderCheckr_Color_Da
     going to be used with a "smart" CMM (e.g. <a href="collink.html">collink</a>
     <a href="collink.html#g">-g</a> or <a href="collink.html#G">-G</a>),
 then
+
+
 
 
 
@@ -2975,6 +3047,8 @@ then
     profile (using <a href="colprof.html#q">-ql</a> <a
       href="colprof.html#b">-b</a> <a href="colprof.html#ni">-no</a>, <a
       href="colprof.html#no">-ni</a> and no <a href="colprof.html#S">-S</a>),
+
+
 
 
 
@@ -3573,6 +3647,8 @@ chart,
 
 
 
+
+
     and/or to have it included in .ti3 file.<br>
     &nbsp;&nbsp;&nbsp; <a href="cctiff.html#p2">cctiff</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 To
@@ -3583,6 +3659,8 @@ and
 calibration
 to
 an
+
+
 
 
 
@@ -3765,6 +3843,8 @@ an
 
 
 
+
+
     To incorporate calibration into an ICC profile.<br>
     &nbsp;&nbsp;&nbsp; <a href="chartread.html#I">chartread</a>&nbsp;&nbsp;
 To
@@ -3775,6 +3855,8 @@ assumed
 when
 reading
 a
+
+
 
 
 
@@ -4226,6 +4308,8 @@ href="https://en.wikipedia.org/wiki/CIE_1931_color_space#Color_matching_function
 
 
 
+
+
         Matching Functions</a> (CMFs). <br>
     </p>
     <p>The default CMF used by instruments and software is the <a
@@ -4299,6 +4383,8 @@ href="https://en.wikipedia.org/wiki/CIE_1931_color_space#Color_matching_function
     encoding range setting will operate. This can give some quality
     benefits due to MadVR's use of dithering. To display patches using
     MadVR rather than Argyll, start madTPG and then use the option "<b>-d
+
+
 
 
 
@@ -4431,6 +4517,8 @@ href="https://en.wikipedia.org/wiki/CIE_1931_color_space#Color_matching_function
 
 
 
+
+
         interactive adjustment mode can be used to set the white point.
         Note that while adjusting the neutral axis for neutrality may
         help, the Device Link will override the transfer curve
@@ -4453,6 +4541,8 @@ href="https://en.wikipedia.org/wiki/CIE_1931_color_space#Color_matching_function
         taken, then the resulting calibration file should be provided to
         dispread as the <a href="dispcal.html#k">-k parameter</a> or <a
           href="dispcal.html#K">-K parameter</a>.&nbsp; See also below <b>Choice
+
+
 
 
 
@@ -5023,9 +5113,13 @@ href="https://en.wikipedia.org/wiki/CIE_1931_color_space#Color_matching_function
 
 
 
+
+
         TV.cal </tt>EBU3213_PAL.icm TV.icm SD_PAL.icm</tt><tt><br>
     </tt><tt> </tt><tt><br>
     </tt><tt> &nbsp;&nbsp;&nbsp; collink -v -3m -et -Et -Ib -b -G -ir </tt><tt><tt>-H
+
+
 
 
 
@@ -5148,9 +5242,13 @@ href="https://en.wikipedia.org/wiki/CIE_1931_color_space#Color_matching_function
 
 
 
+
+
         TV.cal </tt>EBU3213_PAL.icm TV.icm SD_PAL.icm</tt><tt><br>
     </tt><tt> </tt><tt><br>
     </tt><tt> &nbsp;&nbsp;&nbsp; collink -v -3m -et -Et -Ib -b -G -ir </tt><tt><tt>-a
+
+
 
 
 

@@ -1,8 +1,8 @@
 
-Argyll CMS README file - Version 3.4.0
+Argyll CMS README file - Version 3.4.1
 --------------------------------------
 
-Date: 8th September 2025
+Date: 22nd August 2025
 Author: Graeme Gill
 
 Introduction
@@ -26,7 +26,7 @@ provided for each major tool, and a general guide to using the tools for
 typical color management tasks is also available. A mailing list provides
 support for more advanced usage.
 
-This is Version 3.4.0, a bug fix and feature update to the release V3.3.0.
+This is Version 3.4.1, a bug fix update to the release V3.4.0.
 The first public release of icclib was in November 1998,
 and of Argyll was in October 2000. Code development commenced in 1995. See
 Changes Summary for an overview of changes since the last release. Changes

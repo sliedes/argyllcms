@@ -40,7 +40,6 @@ zconf.h.in
 zlib.3
 zlib.3.pdf
 zlib.h
-zlib.map
 zlib.pc.in
 zlib2ansi
 zutil.c

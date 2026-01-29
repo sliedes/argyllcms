@@ -3221,8 +3221,9 @@ int main(int argc, char *argv[]) {
 			else if (argv[fa][1] == 'e')
 				oft = 1;
 
-			/* TIFF */
-			else if (argv[fa][1] == 't') {
+			/* TIFF -t or -T */
+			else if (  argv[fa][1] == 't'
+			        || argv[fa][1] == 'T') {
 				oft = 2;
 				if (argv[fa][1] == 'T')
 					tiffdpth = bpc16_2d;
@@ -3272,8 +3273,8 @@ int main(int argc, char *argv[]) {
 				pixpat = na;
 			}
 
-			/* Border margin */
-			else if (argv[fa][1] == 'm') {
+			/* Border margin -m or -M */
+			else if (argv[fa][1] == 'm' || argv[fa][1] == 'M') {
 				if (argv[fa][1] == 'M')
 					nosubmarg = 1;
 				fa = nfa;
@@ -3343,7 +3344,7 @@ int main(int argc, char *argv[]) {
 				else
 					usage("Argument to -i wasn't recognised");
 
-			/* Printer calibration */
+			/* Printer calibration -K or -I */
 			} else if (argv[fa][1] == 'K' || argv[fa][1] == 'I') {
 				if (argv[fa][1] == 'K')
 					applycal = 1;

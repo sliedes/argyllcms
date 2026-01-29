@@ -997,7 +997,7 @@ typedef unsigned int icmCompatFlags;
 					/* A write warning was issued */
 
 /* =================================================== */
-/* Declaration of NEW serialisation support functions. */
+/* Declaration of serialisation support functions. */
 
 /* Operation that a serialisation routine should perform. */
 /* Note that icmSnOp & icmSnResize will be true for Resize or Read */

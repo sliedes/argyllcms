@@ -93,8 +93,6 @@ html/v4.0.4beta.html
 html/images/Makefile.am
 html/images/Makefile.in
 libtiff/libtiff.def
-libtiff/libtiff.map
-libtiff/libtiffxx.map
 libtiff/Makefile.am
 libtiff/Makefile.in
 libtiff/Makefile.vc

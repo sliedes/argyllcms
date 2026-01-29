@@ -2,6 +2,21 @@
 Argyll CMS change log
 =====================
 
+Version 3.4.1  22nd August 2025
+-------------
+
+ * Enabled support for JETI specbos extra adapter heads.
+
+ * Turned off erroneous strip read debugging in munki driver.
+
+ * Fixed printtarg -T option to work again.
+
+ * Add delay to ArgyllCMS_install_USB.exe and ArgyllCMS_uninstall_USB.exe
+   exit so that messages can be read.
+
+ * Changed chartread unexpected patch value warning threshold
+   to dE 95 when no targen -c profile.
+
 Version 3.4.0  8th July 2025
 -------------
 

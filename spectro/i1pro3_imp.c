@@ -185,6 +185,29 @@
 #define MX_NRAW 128				/* Maximum nsen value we can cope with */
 #define MX_NWAV 120				/* Maximum nsen value we can cope with (need 106) */
 
+#if defined(ENABLE_PLOT_SUPPORT	) \
+ || defined(D_PLOT		) \
+ || defined(D_STRAYPLOT	) \
+ || defined(DEBUG		) \
+ || defined(PLOT_DEBUG	) \
+ || defined(PLOT_REFRESH ) \
+ || defined(PLOT_UPDELAY	) \
+ || defined(DUMP_SCANV	) \
+ || defined(DUMP_DARKM	) \
+ || defined(APPEND_MEAN_EMMIS_VAL) \
+ || defined(TEST_DARK_INTERP) \
+ || defined(PATREC_DEBUG) \
+ || defined(PATREC_LOG) \
+ || defined(PATREC_PLOT_ALLBANDS) \
+ || defined(PATREC_SAVETRIMMED) \
+ || defined(IGNORE_WHITE_INCONS) \
+ || defined(HIGH_RES_PLOT) \
+ || defined(HIGH_RES_PLOT_WAVFILT) \
+ || defined(HIGH_RES_PLOT_STRAYL) \
+ || defined(FAKE_EEPROM)
+# pragma message("######### i1pro3_imp.c DEBUG code enabled !!!!! ########")
+#endif
+
 #if defined(ENABLE_PLOT_SUPPORT)	\
 || defined(DEBUG)					\
 || defined(D_PLOT)					\
@@ -195,7 +218,6 @@
 || defined(HIGH_RES_PLOT)			\
 || defined(HIGH_RES_PLOT_WAVFILT)	\
 || defined(HIGH_RES_PLOT_STRAYL)		
-# pragma message("######### i1pro3_imp.c PLOT code enabled !!!!! ########")
 # ifndef ENABLE_PLOT_SUPPORT
 #  define ENABLE_PLOT_SUPPORT
 # endif

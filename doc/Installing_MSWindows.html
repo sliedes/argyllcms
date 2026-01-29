@@ -116,8 +116,10 @@
     It has also been reported that some RGB LED driver services will
     interfere with USB instrument access. A known culprit is the <b>Logitech
 
+
       LampArray Service</b> which may be have been installed with
     Logitech software or by default in <b>MSWindows 11</b>. Other <b>RGB
+
 
       LED drivers</b> and services such as <b>Gigabyte RGBFusion</b>
     have also been reported as interfering with USB instrument access.
@@ -170,9 +172,11 @@
 
 
 
+
       Virtual COM Port Drivers</a> (VCP), if they are not already on
     your system. You may have to update to the latest FTDI driver to
     work with the FTDI FT231XS chip that the <b>JETI</b> specbos <b>1511,
+
 
 
 
@@ -197,7 +201,8 @@
     ArgyllCMS installation usb directory, and running <b>ArgyllCMS_install_USB.exe</b>.
     This will trigger a UAC prompt which you will have to agree to to
     proceed. You may have to re-plug an instrument for the new driver to
-    be picked up.<br>
+    be picked up. The driver won't be selected if you already have it
+    being driver by another driver (see below).<br>
     <br>
     To uninstall the ArgyllCMS libusb0.sys driver, navigate to your
     ArgyllCMS installation usb directory, and run <b>ArgyllCMS_uninstall_USB.exe</b>.
@@ -213,10 +218,10 @@
         Argyll drivers with existing OEM drivers:<br>
         <br>
       </span></span> If you currently have applications other than
-    Argyll accessing your USB connected instrument, then you will have
-    to manually install the Argyll driver, and then switch back and
-    forth between the Argyll and other drivers if you want to switch
-    between applications.<br>
+    Argyll accessing your (non HID) USB connected instrument, then you
+    will have to install the Argyll driver as above, and then switch to
+    using the Argyll driver - see below for instructions on how to do
+    this.<br>
     <br>
     If you are using a recent version of Microsoft Windows and want to <u>often</u>
     switch between using ArgyllCMS and the OEM driver, you can try using

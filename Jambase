@@ -1471,15 +1471,18 @@ rule NormDstPaths
 # If paths is empty, nothing is returned.
 # paths = NormPaths paths : dir : type ;
 # (This and the other rules it calls, is probably a good candidate for speed optimization!)
-#
-#  ~~~~~ This isn't working correctly -
-#  i.e. given "." where . = ccast and "../ccast",
-#  it still returns "../ccast".
 rule _NormPaths
 {
+	local _ipath ;
 	local _p _i _t ;
 	local _out = ;
 	local _src _dst ;
+
+	# If we already have grist, de-normalize before re-normalizing
+	_ipath = $(<) ;
+	if $(_ipath:G) {
+		_ipath = [ DeNormTargs $(_ipath) ] ;
+	}
 
 	if $(>) {
 		_p = [ _SepPath $(>[1]) ] ;
@@ -1491,12 +1494,12 @@ rule _NormPaths
 	_src = [ _SepPath $(SRCDIR) ] ;
 	_dst = [ _SepPath $(DSTDIR) ] ;
 
-#Echo "_NormPaths got '" $(<) "' dir '" $(_p) "' type '" $(3) "'srcdir "' $(_src) "' dstdir '" $(_dst) "'" ;
-	for _i in $(<)
+#Echo "_NormPaths got '" $(_ipath) "' dir '" $(_p) "' type '" $(3) "'srcdir "' $(_src) "' dstdir '" $(_dst) "'" ;
+	for _i in $(_ipath)
 	{
 #Echo "_i = '" $(_i) "'" ; 
 		_t =    [ _SepPath $(_i) ] ;
-#Echo "_SepPath _i = '" $(_t) "'" ; 
+#Echo "_SepPath _i = '" $(_i) "'" ; 
 		_t =    [ _RootPath $(_p) : $(_t) ] ;
 #Echo "_RootPath _t = '" $(_t) "'" ; 
 
@@ -1592,9 +1595,16 @@ rule NormDstTargets
 # paths = NormTargets paths : dir : type ;
 rule _NormTargets
 {
+	local _ipath ;
 	local _p _i _t _d _ds ;
 	local _out = ;
 	local _src _dst ;
+
+	# If we already have grist, de-normalize before re-normalizing
+	_ipath = $(<) ;
+	if $(_ipath:G) {
+		_ipath = [ DeNormTargs $(_ipath) ] ;
+	}
 
 	if $(>) {
 		_p = [ _SepPath $(>[1]) ] ;
@@ -1608,8 +1618,8 @@ rule _NormTargets
 	}
 
 #Echo ;
-#Echo "_NormTargets got '" $(<) "' base = '" $(_p) "' type '" $(3) "' srcdir = '" $(_src) "' dstdirr = '" $(_dst) "'" ;
-	for _i in $(<)
+#Echo "_NormTargets got '" $(_ipath) "' base = '" $(_p) "' type '" $(3) "' srcdir = '" $(_src) "' dstdirr = '" $(_dst) "'" ;
+	for _i in $(_ipath)
 	{
 		_t = [ _SepPath $(_i) ] ;
 #Echo " _t = '" $(_t) "'" ;

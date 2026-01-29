@@ -216,6 +216,7 @@ main(int argc, char *argv[]) {
 	if (verb >= 1)
 		printf("Un-install success!\n");
 
+	Sleep(4000);		/* Allow message to be read */
 	return 0;
 }
 

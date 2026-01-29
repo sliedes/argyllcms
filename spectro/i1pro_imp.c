@@ -191,10 +191,34 @@
 #define USE_RD_SYNC				/* Use mutex syncronisation, else depend on TRIG_DELAY */
 #define TRIG_DELAY 10			/* Measure trigger delay to allow pending read, msec */
 
-/* - - - - - - - - - - - - - - - - - - */
+/* ============================================================ */
+/* Debugging plot support */
+
+#if defined(DEBUG) \
+|| defined(PLOT_DEBUG) \
+|| defined(PLOT_REFRESH) \
+|| defined(PLOT_UPDELAY) \
+|| defined(DUMP_SCANV) \
+|| defined(DUMP_DARKM) \
+|| defined(APPEND_MEAN_EMMIS_VAL) \
+|| defined(TEST_DARK_INTERP) \
+|| defined(PATREC_DEBUG) \
+|| defined(PATREC_LOG) \
+|| defined(PATREC_SAVETRIMME) \
+|| defined(HIGH_RES_DEBUG) \
+|| defined(HIGH_RES_PLOT) \
+|| defined(HIGH_RES_PLOT_WAVFIL) \
+|| defined(HIGH_RES_PLOT_STRAYL) \
+|| defined(ANALIZE_EXISTING) \
+|| defined(PLOT_BLACK_SUBTRAC) \
+|| defined(FAKE_AMBIENT) \
+|| defined(FAKE_EEPROM) \
+|| defined(FAKE_WL_OFF) \
+|| defined(USE_SPOT_OMD)
+# pragma message("######### i1pro_imp.c DEBUGGING IS ON !!!!! ########")
+#endif
 
 #if defined(DEBUG) || defined(PLOT_DEBUG) || defined(PATREC_DEBUG)
-# pragma message("######### i1pro_imp.c DEBUG enabled !!!!! ########")
 # include <plot.h>
 #endif
 

@@ -109,7 +109,7 @@
 #undef PLOT_RCALCURVE	/* Plot the reflection reference curve */
 #undef PLOT_ECALCURVES	/* Plot the emission reference curves */
 #undef PLOT_TEMPCOMP	/* Plot before and after LED temp. compensation */
-#define PATREC_DEBUG			/* [und] Print & Plot & opt. Log patch/flash recognition information */
+#undef PATREC_DEBUG			/* [und] Print & Plot & opt. Log patch/flash recognition information */
 #undef PATREC_LOG			/* [und] Log PATREC debugging to patchrec.plot file */
 #define PATREC_LOG_LEVEL 6	/* [5]   PATREC logging debugging level */
 #undef PATREC_PLOT_ALLBANDS	/* Plot all bands of scan */
@@ -172,6 +172,22 @@
 
 /* ============================================================ */
 /* Debugging plot support */
+
+#if defined(DEBUG) \
+ || defined(PLOT_DEBUG) \
+ || defined(PLOT_REFRESH) \
+ || defined(PLOT_UPDELAY) \
+ || defined(RAWR_DEBUG) \
+ || defined(DUMP_SCANV) \
+ || defined(DUMP_DARKM) \
+ || defined(DUMP_BKLED) \
+ || defined(TEST_DARK_INTERP) \
+ || defined(PLOT_RCALCURVE) \
+ || defined(PLOT_ECALCURVES) \
+ || defined(PLOT_TEMPCOMP) \
+ || defined(PATREC_DEBUG)
+# pragma message("######### munki_imp.c DEBUGGING IS ON !!!!! ########")
+#endif
 
 #if defined(DEBUG) || defined(PLOT_DEBUG) || defined(PATREC_DEBUG) || defined(HIGH_RES_PLOT) ||  defined(HIGH_RES_PLOT_STRAYL)
 

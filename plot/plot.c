@@ -1841,7 +1841,7 @@ plot_info *p
 //	while(!kbhit());
 	}
 
-#else /* !NT */
+#endif /* NT */
 
 /* ************************** APPLE OSX Cocoa version ****************** */
 #ifdef __APPLE__
@@ -2572,8 +2572,10 @@ static void DoPlot(NSRect *rect, plot_info *pdp) {
 
 }
 
-#else /* Assume UNIX + X11 */
+#endif /* __APPLE__ */
+
 /* ********************************** X11 version ********************** */
+#ifdef UNIX_X11 /* Assume UNIX + X11 */
 
 /* !!!! There is a problem if the user closes the window - an X11 error results */
 /*      This seems to happen before a DestroyNotify !. How to fix ??? !!!! */
@@ -3116,8 +3118,8 @@ plot_info *pdp
 	}
 }
 
-#endif /* UNIX + X11 */
-#endif /* !NT */
+#endif /* UNIX_X11 */
+
 /***********************************************************************/
 /* Nice graph labeling functions */
 
@@ -3150,7 +3152,7 @@ double nicenum(double x, int round) {
 	return (nf * expt(10.0, ex));
 }
 
-/* ---------------------------------------------------------------- */
+/***********************************************************************/
 /* Plot logging support */
 
 struct _plot_log {
@@ -3182,50 +3184,6 @@ void stop_plot_log() {
 	}
 	dolog = 0;
 }
-
-#ifdef NEVER
-struct _plot_info {
-
-	int flags;				/* Flags */
-	int dowait;				/* Wait for user key if > 0, wait for n secs if < 0 */
-	double ratio;			/* Aspect ratio of window, X/Y */
-
-	/* Plot point information */
-	double mnx, mxx, mny, mxy;		/* Extrema of values to be plotted */
-
-	int graph;						/* NZ if graph, Z if vectors */
-	int revx;						/* reversed X axis */
-
-	double *x1, *x2;				/* Graph of x1 vs yy[MXGPHS] */
-	double *yy[MXGPHS];				/* or vectors x1 yy[0] to x2, yy[1] if x2 != NULL */
-									/* Optional crosses if flags & PLOTF_VECCROSSES */
-	plot_col *ncols;				/* Override default vector, cross, text color */
-	char **ntext;					/* Optional text */
-	int n;
-
-	double *x7, *y7;				/* Yellow diagonal crosses */
-	plot_col *mcols;				/* Override cross color */
-	char **mtext;					/* Optional text near cross */
-	int m;							/* Number crosses */
-
-	/* Hmm. Could implement all of above using these two.. */
-	double *x8, *y8, *x9, *y9;		/* Vectors with colors - default none */
-	plot_col *ocols;				/* Vector colors - default light blue */
-	int o;
-
-	double *xp, *yp;				/* Symbol position - default no symbol or text */
-	plot_sym *tp;					/* Symbol type - default none */
-	plot_col *pcols;				/* Symbol color - default plot colors */
-	char **ptext;					/* Text near symbol - default none */
-	int p;							/* Number of symbols */
-
-	/* Plot instance information */
-	int sx,sy;			/* Screen offset */
-	int sw,sh;			/* Screen width and height */
-	double scx, scy;	/* Scale from input values to screen pixels */
-
-}; typedef struct _plot_info plot_info;
-#endif // NEVER
 
 /* Add an entry to the log. */
 /* Mimics Superset implementation function: */
